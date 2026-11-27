@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday 🎂</title>
+<style>
+:root{--bg1:#ffe9f3;--bg2:#e6dcff;--ink:#4a2c6b;--acc:#ff6fa5;--acc2:#ffb703;--card:#fff;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1740;--bg2:#3b1f55;--ink:#fff0fa;--card:#3a2158}}
+:root[data-theme="dark"]{--bg1:#2a1740;--bg2:#3b1f55;--ink:#fff0fa;--card:#3a2158}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,'Times New Roman',serif;text-align:center;overflow:hidden}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(50px + env(safe-area-inset-bottom,0px));opacity:0;pointer-events:none;transform:translateY(30px) scale(.97);transition:all .8s}
+.pg.on{opacity:1;pointer-events:auto;transform:none}
+h1{font-size:1.7rem;margin:0 0 8px;color:var(--acc)}
+.hint{opacity:.75;margin:0 0 34px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.big{font-size:5.5rem;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px #0003)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.q{font-size:1.45rem;line-height:1.55;font-style:italic;max-width:340px;margin:20px 0 6px}
+.w{display:inline-block;opacity:0;transform:translateY(14px) scale(.9);margin-right:.28em}
+.on .w{animation:wi .8s forwards}
+@keyframes wi{to{opacity:1;transform:none}}
+.cap{color:var(--acc);letter-spacing:3px;font-size:.8rem;opacity:0}
+.on .cap{animation:ci 1s 1.8s forwards}
+@keyframes ci{to{opacity:1}}
+.nx{margin-top:22px;border:0;background:linear-gradient(135deg,var(--acc),#ff9a6f);color:#fff;padding:12px 30px;border-radius:30px;font:inherit;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 20px #ff6fa566}
+/* gift */
+.gift{position:relative;width:150px;height:140px;cursor:pointer;animation:bob 2s ease-in-out infinite}
+.gift .box{position:absolute;bottom:0;left:8px;right:8px;height:90px;background:#ff6fa5;border-radius:6px}
+.gift .box:before{content:"";position:absolute;left:50%;margin-left:-11px;top:0;bottom:0;width:22px;background:#ffd36e}
+.gift .lid{position:absolute;top:18px;left:0;right:0;height:38px;background:#ff8fb8;border-radius:6px;transition:transform .9s,opacity .9s;z-index:2}
+.gift .lid:before{content:"";position:absolute;left:50%;margin-left:-11px;top:0;bottom:0;width:22px;background:#ffd36e}
+.gift .lid:after{content:"🎀";position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:2rem}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-120px) rotate(-18deg);opacity:0}
+/* photo frame */
+.fr{width:190px;background:var(--card);padding:10px 10px 28px;border-radius:6px;box-shadow:0 14px 30px #0003;transform:rotate(-3deg)}
+.fr div{aspect-ratio:1;background:repeating-linear-gradient(45deg,#ffd6e8,#ffd6e8 10px,#fff0f7 10px,#fff0f7 20px);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#a14b78}
+/* cake */
+.cake{position:relative;width:200px;height:200px;margin:24px auto 18px}
+.cake i{position:absolute;display:block;border-radius:10px}
+.l1{bottom:0;left:0;width:200px;height:62px;background:#ff9ec4}
+.l2{bottom:62px;left:25px;width:150px;height:52px;background:#ffd36e}
+.l3{bottom:114px;left:50px;width:100px;height:44px;background:#b89cff}
+.pl{bottom:-8px;left:-15px;width:230px;height:10px;background:#fff;opacity:.8}
+.cd{position:absolute;bottom:158px;width:8px;height:32px;background:repeating-linear-gradient(0deg,#fff,#fff 6px,#ff6fa5 6px,#ff6fa5 12px);border-radius:3px}
+.fm{position:absolute;top:-18px;left:-1px;width:10px;height:16px;background:radial-gradient(#fff6b0,#ffb703 60%,#ff6a00);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fk .3s infinite alternate}
+@keyframes fk{to{transform:scale(1.15,.9) rotate(4deg)}}
+.out .fm{display:none}
+.after{display:none}
+.done .after{display:block;animation:wi 1s forwards}
+.done .before{display:none}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.dots{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:7px;z-index:5}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:.3;transition:.4s}
+.dots i.a{opacity:1;transform:scale(1.4)}
+</style></head><body>
+<div id="app"></div><div class="dots" id="dots" hidden></div>
+<script>
+// ✏️ Yahan naam aur quotes badlein
+var CFG={
+  name:"Sarah",
+  quotes:[
+    ["Another year older, another year more wonderful.","TODAY IS YOUR DAY"],
+    ["May your day be filled with cake, laughter, and everything you love.","MAKE A WISH"],
+    ["You make the world brighter just by being in it.","JUST FOR YOU"]
+  ],
+  msg:"Thank you for being you. Wishing you a year full of joy, love, and all your dreams coming true.",
+  sign:"With love 💖"
+};
+function words(t){return t.split(' ').map(function(w,i){return '<span class="w" style="animation-delay:'+(.4+i*.13)+'s">'+w+'</span>'}).join('')}
+var q=CFG.quotes,h='';
+h+='<section class="pg on"><h1>A little surprise for '+CFG.name+' 🎁</h1><p class="hint">Tap the gift</p><div class="gift" id="gift"><div class="lid"></div><div class="box"></div></div></section>';
+h+='<section class="pg"><div class="big">🎈</div><div class="q">“'+words(q[0][0])+'”</div><div class="cap">'+q[0][1]+'</div><button class="nx">Next 🎈</button></section>';
+h+='<section class="pg"><div class="fr"><div>📸 Your photo here</div></div><div class="q">“'+words(q[1][0])+'”</div><div class="cap">'+q[1][1]+'</div><button class="nx">Next 🎁</button></section>';
+h+='<section class="pg"><div class="big">🎁</div><div class="q">“'+words(q[2][0])+'”</div><div class="cap">'+q[2][1]+'</div><button class="nx">Next 🎂</button></section>';
+h+='<section class="pg" id="last"><div class="cake"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="pl"></i><div class="cd" style="left:72px"><div class="fm"></div></div><div class="cd" style="left:96px"><div class="fm"></div></div><div class="cd" style="left:120px"><div class="fm"></div></div></div><div class="before"><h1>Make a wish… 🌟</h1><button class="nx" id="blow">Blow the candles 🌬️</button></div><div class="after"><h1>Happy Birthday, '+CFG.name+'! 🎉</h1><p class="q" style="margin:6px auto">'+CFG.msg+'</p><p style="color:var(--acc);font-style:italic">'+CFG.sign+'</p><button class="nx" id="re">Watch again 🔁</button></div></section>';
+document.getElementById('app').innerHTML=h;
+var pgs=document.querySelectorAll('.pg'),dots=document.getElementById('dots'),cur=0;
+for(var i=0;i<pgs.length;i++)dots.appendChild(document.createElement('i'));
+function conf(n){var c=['#ff6fa5','#ffb703','#b89cff','#6fd3ff','#7be0a0'];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=c[i%5];d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()},5500,d)}}
+function go(n){if(n<0||n>=pgs.length)return;pgs[cur].classList.remove('on');cur=n;pgs[cur].classList.add('on');dots.hidden=cur===0;[].forEach.call(dots.children,function(d,i){d.className=i===cur?'a':''})}
+document.getElementById('gift').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');conf(40);setTimeout(function(){go(1)},1300)};
+document.getElementById('app').addEventListener('click',function(e){if(e.target.classList.contains('nx')&&e.target.id!=='blow'&&e.target.id!=='re')go(cur+1)});
+document.getElementById('blow').onclick=function(){var l=document.getElementById('last');l.classList.add('out');setTimeout(function(){l.classList.add('done');conf(80)},500)};
+document.getElementById('re').onclick=function(){var l=document.getElementById('last');l.classList.remove('out','done');document.getElementById('gift').classList.remove('open');go(0)};
+var sx=0;document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(cur>0&&cur<pgs.length-1&&Math.abs(d)>70)go(d<0?cur+1:cur-1)},{passive:true});
+</script></body></html>
